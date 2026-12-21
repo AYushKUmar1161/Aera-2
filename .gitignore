@@ -1,0 +1,22 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets: never commit real settings. .env.example is the template.
+.env*
+!.env.example
+
+# Local database data and logs
+local-db/data/
+*.log
+
+# Daily backups made by the dashboard
+backups/
+
+# Editor / tool folders
+.claude/
+.vercel/
+.DS_Store
+Thumbs.db

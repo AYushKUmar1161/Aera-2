@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-cream text-charcoal font-sans antialiased;
+}
+
+/* Shared form controls (used by the dashboard and the site) */
+@layer components {
+  .field {
+    @apply w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-brand focus:ring-2 focus:ring-brand/15 disabled:bg-gray-50;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium text-gray-600;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-brand-dark text-white hover:bg-brand;
+  }
+  .btn-ghost {
+    @apply btn border border-gray-200 bg-white text-gray-700 hover:bg-gray-50;
+  }
+  .btn-danger {
+    @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
+  }
+  .card {
+    @apply rounded-2xl border border-gray-100 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)];
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
+
+/* Cormorant uses old-style figures by default ("0" looks like "o"); use full-height digits. */
+.font-serif {
+  font-variant-numeric: lining-nums;
+}
+
+/* Keep hidden screen-reader labels inside scrolling tables from widening the page. */
+.overflow-x-auto {
+  position: relative;
+}
+
+/* ---------- Owner dashboard: warm boutique theme ---------- */
+/* Pages are written with Tailwind "stone" greys; these rules warm them up to the
+   AeraLiving palette (linen, cream cards, forest green, clay accent). */
+.su-root {
+  background-color: #f6f1e8;
+  color: #2b2620;
+}
+.su-root .card {
+  background-color: #fffcf7;
+  border-color: #ebe2d3;
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 2px rgba(74, 52, 30, 0.04), 0 12px 32px -20px rgba(74, 52, 30, 0.22);
+}
+.su-root .bg-white { background-color: #fffcf7; }
+.su-root .bg-stone-50,
+.su-root .bg-stone-50\/70 { background-color: #f8f2e8; }
+.su-root .bg-stone-100 { background-color: #f1e8da; }
+.su-root .hover\:bg-stone-50:hover,
+.su-root .hover\:bg-stone-50\/60:hover { background-color: #f5ede1; }
+.su-root .hover\:bg-stone-100:hover { background-color: #eee3d3; }
+.su-root .border-stone-50,
+.su-root .border-stone-100,
+.su-root .divide-stone-50 > :not([hidden]) ~ :not([hidden]),
+.su-root .divide-stone-100 > :not([hidden]) ~ :not([hidden]) { border-color: #efe6d8; }
+.su-root .border-stone-200,
+.su-root .border-stone-300,
+.su-root .border-dashed { border-color: #e2d6c4; }
+.su-root .text-stone-900 { color: #2b2620; }
+.su-root .field {
+  background-color: #fffdf9;
+  border-color: #e2d6c4;
+  border-radius: 0.9rem;
+}
+.su-root .field:focus { border-color: #b4643c; --tw-ring-color: rgb(180 100 60 / 0.16); }
+.su-root .btn { border-radius: 9999px; }
+.su-root .btn-primary { background-color: #1f3d2f; }
+.su-root .btn-primary:hover { background-color: #2d6a4f; }
+.su-root .btn-ghost { background-color: #fffcf7; border-color: #e2d6c4; color: #3d352c; }
+.su-root .btn-ghost:hover { background-color: #f3ebde; }
+.su-root .bg-brand-dark { background-color: #1f3d2f; }
+.su-root .bg-brand-soft { background-color: #e7efe6; }
+
+/* Small uppercase label above titles and numbers */
+.su-eyebrow {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #b4643c;
+}
+
+/* Top navigation */
+.su-header {
+  background-color: rgba(251, 247, 240, 0.92);
+  border-bottom: 1px solid #e8dece;
+  backdrop-filter: saturate(1.2) blur(10px);
+}
+.su-navlink { color: #5c5146; }
+.su-navlink:hover { color: #1f3d2f; background-color: #f1e8da; }
+.su-navlink[data-active="true"] { color: #1f3d2f; }
+.su-navlink[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: -0.05rem;
+  height: 2px;
+  border-radius: 2px;
+  background: #b4643c;
+}
+.su-menu {
+  background-color: #fffcf7;
+  border: 1px solid #e8dece;
+  box-shadow: 0 18px 40px -18px rgba(74, 52, 30, 0.35);
+}
+.su-menu a:hover,
+.su-menu-flat a:hover { background-color: #f1e8da; }
+.su-menu a[aria-current="page"],
+.su-menu-flat a[aria-current="page"] { background-color: #efe4d4; color: #1f3d2f; font-weight: 500; }
+.su-iconbtn { border: 1px solid #e2d6c4; background-color: #fffcf7; color: #5c5146; }
+.su-iconbtn:hover { background-color: #f3ebde; color: #1f3d2f; }
+.su-sheet { background-color: #fbf7f0; }
+
+/* Dark mode: espresso and cream */
+.su-dark {
+  color-scheme: dark;
+  background-color: #15120f !important;
+  color: #f1e9dd;
+}
+.su-dark .card,
+.su-dark .bg-white,
+.su-dark .field,
+.su-dark .btn-ghost,
+.su-dark .btn-danger,
+.su-dark .su-menu,
+.su-dark .su-iconbtn { background-color: #1f1a16; }
+.su-dark .card { box-shadow: none; }
+.su-dark .card,
+.su-dark .field,
+.su-dark .btn-ghost,
+.su-dark .su-menu,
+.su-dark .su-iconbtn,
+.su-dark .border-stone-50,
+.su-dark .border-stone-100,
+.su-dark .border-stone-200,
+.su-dark .border-stone-300,
+.su-dark .border-dashed,
+.su-dark .divide-stone-50 > :not([hidden]) ~ :not([hidden]),
+.su-dark .divide-stone-100 > :not([hidden]) ~ :not([hidden]) { border-color: #352d25; }
+.su-dark .bg-stone-50,
+.su-dark .bg-stone-50\/70,
+.su-dark .bg-stone-100,
+.su-dark .hover\:bg-stone-50:hover,
+.su-dark .hover\:bg-stone-50\/60:hover,
+.su-dark .hover\:bg-stone-100:hover,
+.su-dark .btn-ghost:hover,
+.su-dark .su-iconbtn:hover,
+.su-dark .su-menu a:hover,
+.su-dark .su-menu a[aria-current="page"],
+.su-dark .su-menu-flat a:hover,
+.su-dark .su-menu-flat a[aria-current="page"],
+.su-dark .su-navlink:hover { background-color: #29221c; }
+.su-dark .su-header { background-color: rgba(21, 18, 15, 0.9); border-color: #2c251f; }
+.su-dark .su-sheet { background-color: #15120f; }
+.su-dark .text-stone-900,
+.su-dark .text-stone-800,
+.su-dark .text-brand-ink,
+.su-dark .hover\:text-stone-900:hover,
+.su-dark .su-navlink[data-active="true"],
+.su-dark .su-navlink:hover,
+.su-dark .su-menu a[aria-current="page"],
+.su-dark .su-menu-flat a[aria-current="page"] { color: #f1e9dd; }
+.su-dark .text-stone-700,
+.su-dark .text-stone-600,
+.su-dark .su-navlink,
+.su-dark .su-iconbtn,
+.su-dark .btn-ghost { color: #cbbfae; }
+.su-dark .text-stone-500,
+.su-dark .text-stone-400 { color: #9a8d7c; }
+.su-dark .text-stone-300 { color: #6b5f52; }
+.su-dark .field::placeholder { color: #7a6d5e; }
+.su-dark .su-eyebrow,
+.su-dark .text-clay { color: #e39a71; }
+.su-dark .bg-clay-soft { background-color: #3a2519; }
+.su-dark .bg-brand-soft,
+.su-dark .bg-brand-soft\/60 { background-color: #1e3328; }
+.su-dark .text-brand-dark,
+.su-dark .text-forest { color: #c4e6d2; }
+.su-dark .text-brand { color: #8fd1ad; }
+.su-dark .bg-amber-50 { background-color: #33270f; }
+.su-dark .text-amber-700,
+.su-dark .text-amber-800,
+.su-dark .text-amber-900 { color: #f0c46a; }
+.su-dark .bg-sky-50 { background-color: #12283a; }
+.su-dark .text-sky-700,
+.su-dark .text-sky-800 { color: #8cc8f0; }
+.su-dark .bg-red-50,
+.su-dark .bg-red-50\/60,
+.su-dark .hover\:bg-red-50:hover { background-color: #3a1716; }
+.su-dark .text-red-600,
+.su-dark .text-red-700,
+.su-dark .text-red-800 { color: #f29c9c; }
+.su-dark .bg-emerald-50 { background-color: #12301f; }
+.su-dark .text-emerald-700,
+.su-dark .text-emerald-800 { color: #86dcae; }
+.su-dark .bg-rose-50,
+.su-dark .bg-rose-50\/70,
+.su-dark .bg-pink-50 { background-color: #3a1520; }
+.su-dark .text-rose-700,
+.su-dark .text-rose-800,
+.su-dark .text-pink-700 { color: #f2a3b7; }
+.su-dark .bg-violet-50 { background-color: #2a1d40; }
+.su-dark .text-violet-700 { color: #c7b0f5; }
+.su-dark .bg-yellow-50 { background-color: #33270f; }
+.su-dark .text-yellow-700 { color: #f0c46a; }
+.su-dark [class*="ring-"] { --tw-ring-color: #3a3129; }
+.su-dark circle[stroke="#f1e8da"],
+.su-dark line[stroke="#efe6d8"] { stroke: #2c251f; }
+.su-dark svg text { fill: #9a8d7c; }
+.su-dark .btn-primary { background-color: #2d6a4f; }
+.su-dark .btn-primary:hover { background-color: #3a8562; }
+.su-dark .bg-brand-dark { background-color: #2d6a4f; }
+.su-scroll { scrollbar-width: thin; scrollbar-color: #d8cab5 transparent; }
+.su-dark .field { color: #f1e9dd; }
+.su-dark .field option { background-color: #1f1a16; color: #f1e9dd; }
+.su-dark .fill-stone-900 { fill: #f1e9dd; }
+.su-dark circle[stroke="#d9e3d3"] { stroke: #34443a; }
+.su-dark [style*="d9e3d3"] { background: #34443a !important; }
