@@ -1,7 +1,7 @@
 import { Download } from "lucide-react";
 import { passwordSource, requireSu } from "@/lib/auth";
 import { feedUrl, isLocalUrl, siteUrl } from "@/lib/feeds";
-import { BACKUP_DIR, listBackups } from "@/lib/backup";
+import { BACKUP_DIR, backupsOnDisk, listBackups } from "@/lib/backup";
 import { getBusiness, getProperties, getTemplates } from "@/lib/data";
 import { fmtDateTime } from "@/lib/dates";
 import { DbError, PageHeader, Section } from "@/components/su/ui";
@@ -26,10 +26,14 @@ export default async function SettingsPage() {
           </Section>
           <Section title="Backups">
             <p className="mb-3 text-sm text-stone-600">
-              A backup file is saved automatically once a day when you open the dashboard. The newest 30 are kept in <code className="rounded bg-stone-100 px-1 text-xs">{BACKUP_DIR}</code>. Copy that folder somewhere safe now and then.
+              {backupsOnDisk ? (
+                <>A backup file is saved automatically once a day when you open the dashboard. The newest 30 are kept in <code className="rounded bg-stone-100 px-1 text-xs">{BACKUP_DIR}</code>. Copy that folder somewhere safe now and then.</>
+              ) : (
+                <>Automatic backup files are off on this host because it has no permanent disk. Download a copy every week and keep it somewhere safe.</>
+              )}
             </p>
             <div className="flex flex-wrap items-start gap-2">
-              <BackupNow />
+              {backupsOnDisk && <BackupNow />}
               <a href="/api/su/export" className="btn-ghost"><Download className="h-4 w-4" aria-hidden /> Download a copy</a>
             </div>
             {backups.length > 0 && (

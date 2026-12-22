@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import { after } from "next/server";
 import { requireSu } from "@/lib/auth";
 import { ensureDailyBackup } from "@/lib/backup";
 import { isLow, listBookings, listHousekeeping, listMaintenance, listRequests, listReviews, listSupplies } from "@/lib/data";
@@ -37,7 +38,10 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     counts["/su/reminders"] = r.count;
     counts["/su/supplies"] = (await listSupplies()).filter(isLow).length;
     void ensureDailyBackup(); // runs in the background, once a day
-    if (user.role === "owner") void import("@/lib/automation").then((m) => m.runAutomaticMessages()).catch((e) => console.error("Automatic messages:", e)); // at most every 15 min; off until set up
+    if (user.role === "owner") {
+      // after(): runs once the page is sent, and cloud hosts wait for it to finish. At most every 15 min; off until set up.
+      after(() => import("@/lib/automation").then((m) => m.runAutomaticMessages()).catch((e) => console.error("Automatic messages:", e)));
+    }
   } catch {
     // Database down: the page itself shows the message.
   }

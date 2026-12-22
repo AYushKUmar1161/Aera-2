@@ -118,11 +118,14 @@ There are no built-in sample numbers: an empty database shows zeros.
 ## Put it online
 
 The site needs a Node.js server and a database, so it can't run on GitHub Pages. The simplest
-setup is **Vercel** (hosting, free tier) plus **Firebase Firestore** (database, free tier):
+setup is **Vercel** (hosting) plus **Firebase Firestore** (database, has a free tier). Vercel's free
+Hobby plan is for personal, non-commercial sites only, so a business site needs its paid Pro plan:
 
 1. **Database.** In the [Firebase console](https://console.firebase.google.com) create a project,
    add a Firestore database (region `asia-south1` for India), then under Project settings →
-   Service accounts → *Generate new private key*. Keep that file private.
+   Service accounts → *Generate new private key*. Keep that file private. Lock the database so
+   only the website's server can reach it: `cd firebase`, then
+   `firebase deploy --only firestore:rules --project YOUR_PROJECT_ID`.
 2. **Hosting.** At [vercel.com](https://vercel.com) choose *Add New → Project*, import this GitHub
    repository and keep the detected Next.js settings.
 3. **Settings.** In Vercel → Project → Settings → Environment Variables add, from `.env.example`:
@@ -135,6 +138,7 @@ setup is **Vercel** (hosting, free tier) plus **Firebase Firestore** (database, 
 5. Optional: add your own domain in Vercel → Domains, then update `NEXT_PUBLIC_SITE_URL`.
 
 Local data in `local-db/data` is not uploaded; an online site starts with an empty database.
+Automatic backup files only work on your own computer: online, use Settings → *Download a copy* regularly.
 
 ## Settings (`.env.local`, never committed)
 
