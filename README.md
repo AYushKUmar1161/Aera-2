@@ -115,6 +115,12 @@ There are no built-in sample numbers: an empty database shows zeros.
 - Occupancy counts each booked night where it falls, against active properties × days.
 - Cancelled bookings are kept for the record but left out of every total and free their dates.
 
+## Live site
+
+https://aeraliving.vercel.app (Vercel project `aeraliving`, Firebase project `aeraliving-stays`, both in Mumbai).
+To add the secret settings: download a Firebase key into Downloads, double-click `Make online settings.cmd`,
+import `aeraliving-online.env` in Vercel (Production only), redeploy, then delete both files.
+
 ## Put it online
 
 The site needs a Node.js server and a database, so it can't run on GitHub Pages. The simplest
